@@ -106,3 +106,21 @@ mention requise par leurs conditions d'utilisation de l'API.
 - Mode interactif (choisir un film dans les résultats de `--search` pour
   lancer `--recommend` dessus directement)
 - Conteneuriser avec Docker (voir le projet transversal #25 de la roadmap)
+
+## Mode démo sans clé API
+
+La commande `--demo` utilise un petit jeu de données local original et déterministe. Elle permet de vérifier l’installation, la mise en forme et l’orchestration sans compte TMDB, sans réseau et sans exposer de secret :
+
+```bash
+python -m src.main --demo --top 2 --detailed
+python -m src.main --demo --search "Signals"
+python -m src.main --demo --recommend "The Clockmaker's Garden"
+```
+
+Ce jeu de données n’est pas présenté comme une copie du catalogue TMDB et ne sert qu’à la démonstration automatisable. Les tests réseau restent mockés ; ils ne constituent pas un test de quota ou de disponibilité de TMDB.
+
+## Limites opérationnelles
+
+Les appels réels dépendent des quotas et des conditions d’utilisation de [TMDB](https://developer.themoviedb.org/docs/rate-limiting). Le projet ne met pas encore en cache les réponses : éviter les boucles de polling et les appels répétés inutiles. Une évolution possible est un cache avec TTL explicite, taille maximale et stratégie d’invalidation, plutôt qu’un fichier de réponses illimité. La clé `TMDB_API_KEY` doit rester dans `.env` ou dans le gestionnaire de secrets de l’environnement d’exécution ; elle ne doit jamais apparaître dans le README, les tests ou les logs.
+
+Les recommandations utilisent l’endpoint TMDB et ne prétendent pas mesurer la qualité de la recommandation. Pour comparer deux versions, conserver une liste de requêtes et de résultats anonymisés, puis documenter la date, la version du code et les limites du protocole.

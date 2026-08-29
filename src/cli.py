@@ -50,6 +50,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Affiche aussi le synopsis de chaque film.",
     )
+    parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="Utilise le jeu de données local de démonstration, sans clé ni réseau.",
+    )
     return parser
 
 
