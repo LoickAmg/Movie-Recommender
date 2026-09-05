@@ -8,14 +8,16 @@ from __future__ import annotations
 
 from typing import Any
 
-
 _MOVIES: list[dict[str, Any]] = [
     {
         "id": 1,
         "title": "The Clockmaker's Garden",
         "release_date": "2024-04-12",
         "vote_average": 8.1,
-        "overview": "A patient clockmaker discovers a garden that grows one minute of time each night.",
+        "overview": (
+            "A patient clockmaker discovers a garden that grows one minute of "
+            "time each night."
+        ),
         "genre_ids": [18, 14],
     },
     {
@@ -31,12 +33,22 @@ _MOVIES: list[dict[str, Any]] = [
         "title": "Paper Moons",
         "release_date": "2022-06-23",
         "vote_average": 7.5,
-        "overview": "A stage magician rebuilds a forgotten theatre with a troupe of unlikely friends.",
+        "overview": (
+            "A stage magician rebuilds a forgotten theatre with a troupe of "
+            "unlikely friends."
+        ),
         "genre_ids": [35, 18],
     },
 ]
 
-_GENRES = {"action": 28, "comedy": 35, "drama": 18, "science-fiction": 878, "thriller": 53, "fantasy": 14}
+_GENRES = {
+    "action": 28,
+    "comedy": 35,
+    "drama": 18,
+    "science-fiction": 878,
+    "thriller": 53,
+    "fantasy": 14,
+}
 
 
 class DemoClient:

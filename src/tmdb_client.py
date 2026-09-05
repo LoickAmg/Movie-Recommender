@@ -31,8 +31,8 @@ class TMDBClient:
 
     def search_movie(self, title: str) -> list[JsonDict]:
         """Recherche des films par titre."""
-        data = self._http_get("/search/movie", {"query": title})
-        return data.get("results", [])
+        payload = self._http_get("/search/movie", {"query": title})
+        return payload.get("results", [])
 
     def get_movie(self, movie_id: int) -> JsonDict:
         """Détails d'un film par son id TMDB."""
@@ -40,23 +40,23 @@ class TMDBClient:
 
     def get_recommendations(self, movie_id: int) -> list[JsonDict]:
         """Films recommandés à partir d'un film donné (id TMDB)."""
-        data = self._http_get(f"/movie/{movie_id}/recommendations", {})
-        return data.get("results", [])
+        payload = self._http_get(f"/movie/{movie_id}/recommendations", {})
+        return payload.get("results", [])
 
     def popular(self, page: int = 1) -> list[JsonDict]:
         """Films populaires, paginés (20 résultats par page côté TMDB)."""
-        data = self._http_get("/movie/popular", {"page": page})
-        return data.get("results", [])
+        payload = self._http_get("/movie/popular", {"page": page})
+        return payload.get("results", [])
 
     def discover(self, genre_id: int | None = None, page: int = 1) -> list[JsonDict]:
         """Films triés par popularité, filtrables par genre."""
         params: dict[str, Any] = {"page": page, "sort_by": "popularity.desc"}
         if genre_id is not None:
             params["with_genres"] = genre_id
-        data = self._http_get("/discover/movie", params)
-        return data.get("results", [])
+        payload = self._http_get("/discover/movie", params)
+        return payload.get("results", [])
 
     def genres(self) -> dict[str, int]:
         """Associe chaque nom de genre (en minuscules) à son id TMDB."""
-        data = self._http_get("/genre/movie/list", {})
-        return {genre["name"].lower(): genre["id"] for genre in data.get("genres", [])}
+        payload = self._http_get("/genre/movie/list", {})
+        return {genre["name"].lower(): genre["id"] for genre in payload.get("genres", [])}
